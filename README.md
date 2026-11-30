@@ -2,7 +2,7 @@
 
 This project demonstrates camera and vibration inference across two simulated edge devices and a laptop application server.
 
-For setup and presentation, start with [docs/README.md](docs/README.md) or the concise [docs/DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md). For a code-grounded description of the running components, communication paths, models, APIs, storage, and limitations, see [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md). The documentation index also links dedicated architecture, log-evidence, image-transfer, sensor-correlation, and vibration-training guides.
+For setup and presentation, start with [docs/README.md](docs/README.md) or the [quick demo runbook](docs/DEMO_RUNBOOK.md). See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the main data paths and [docs/DEMO_LOGS.md](docs/DEMO_LOGS.md) for captured terminal and MQTT output.
 
 ```text
 RGB demo image
@@ -58,7 +58,8 @@ MQTT carries an image URL, event metadata, bounding boxes, classes, and confiden
 | `sensor/mock_sensor.py` | Optional command-line RGB image publisher |
 | `cloud/templates/index.html` | Dashboard page |
 | `cloud/static/app.js` | Dashboard actions and polling |
-| `docs/README.md` | Architecture, MQTT messages, and detailed instructions |
+| `docs/README.md` | Short project and setup guide |
+| `docs/DEMO_LOGS.md` | Captured terminal and MQTT output for 12 camera runs and a Webots run with four vibration events, including three paired scenarios |
 
 ## Manual image publisher
 
@@ -92,7 +93,7 @@ py -3.13 -m venv myenv
 ```
 
 Set `PERIMETER_WEBOTS_EXE` to the Webots executable if the launcher cannot find it.
-Webots opens two separate scenes: Edge-1 is a simulated NVIDIA Jetson Nano camera edge with YOLO11n, and Edge-2 is a fixed simple vibration device with a tiny 1D CNN. Both worlds reproduce the same `north-gate` fence geometry and coordinates: the camera faces the fence and the vibration device is mounted at the corresponding marked location. Reference markers show the other edge's position in each view. They are two synchronized-layout digital-twin views, not a shared Webots physics process or correlated incident detector. Each scene also shows a gateway relay; both relays feed the same local network server and application path. The vibration box has no physical dynamics, so its controller generates reproducible synthetic samples. The camera world captures an initial frame automatically. Focus the Edge-1 view and press **C** to capture another image; focus the Edge-2 view and press **V** to inject vibration into the current sensor window.
+Webots opens two separate scenes: Edge-1 is a simulated NVIDIA Jetson Nano camera edge with YOLO11n, and Edge-2 is a fixed simple vibration device with a tiny 1D CNN. Both worlds reproduce the same `north-gate` fence geometry and coordinates, but they do not share physics. The vibration box has no physical dynamics, so its controller generates reproducible synthetic samples. The dashboard has three paired scenarios that send a built-in animal, person, or vehicle image and force a synthetic vibration anomaly; a shared correlation ID joins the two resulting records. This is an application-level staged pairing, not an object-generated impact or physical sensor fusion. The camera world captures an initial frame automatically. Focus the Edge-1 view and press **C** to capture another image; focus the Edge-2 view and press **V** to inject vibration into the current sensor window.
 Each Webots view includes a world-specific on-screen legend and keyboard instruction.
 The dashboard at http://127.0.0.1:8000 also accepts the existing samples and uploads for testing with real photographs.
 The simple 3D scene can yield a normal result.

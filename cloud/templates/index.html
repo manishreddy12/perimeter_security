@@ -34,6 +34,12 @@
       </div>
     </section>
 
+    <section>
+      <h2>Paired object scenarios</h2>
+      <p class="hint">Webots mode only. Each action sends a built-in camera sample and forces one synthetic vibration anomaly. The results share a correlation ID; this is a staged association, not shared Webots physics.</p>
+      <div id="scenario-list" class="scenario-list"></div>
+    </section>
+
     <section class="models">
       <article><b>Edge</b><h3>Simulated Jetson Nano</h3><p>YOLO11n at 416 px inside the Webots controller, executed by the laptop CPU.</p></article>
       <article><b>Sensor edge</b><h3>Vibration | 1D CNN</h3><p>512 MB, 2 W simulated profile. Press V in Webots to inject a vibration window.</p></article>
@@ -71,6 +77,16 @@
         <table>
           <thead><tr><th>Time</th><th>Zone</th><th>Classification</th><th>Confidence</th><th>RMS</th><th>Peak</th><th>1D CNN latency</th></tr></thead>
           <tbody id="vibration-events"><tr><td colspan="7" class="empty">Waiting for vibration windows...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><h2>Paired camera + vibration events</h2><span class="sensor-hint">Joined by correlation ID</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scenario ID</th><th>Camera sample</th><th>Camera result</th><th>Vibration result</th><th>Match</th></tr></thead>
+          <tbody id="correlations"><tr><td colspan="5" class="empty">No completed paired scenarios yet.</td></tr></tbody>
         </table>
       </div>
     </section>

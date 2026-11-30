@@ -1,9 +1,14 @@
+"""Display the appropriate static legend and keyboard help in each Webots world."""
+
+# Supervisor is used only for world identity and viewport labels; this controller runs no sensor logic.
 from controller import Supervisor
 
 
 def main() -> None:
+    """Draw a static legend appropriate for the Edge-1 or Edge-2 Webots world."""
     supervisor = Supervisor()
     timestep = int(supervisor.getBasicTimeStep())
+    # The world robot name tells this common controller which scenario is displayed.
     if "Edge-1" in supervisor.getName():
         labels = (
             ("EDGE-1: NORTH-GATE CAMERA WORLD", 0xFFFFFF),
@@ -22,6 +27,7 @@ def main() -> None:
             ("GREEN  - EDGE-1 CAMERA LOCATION", 0x43E080),
             ("PRESS V TO INJECT VIBRATION", 0xFFFFFF),
         )
+    # Put each legend row near the top-left of the world viewport.
     for index, (text, color) in enumerate(labels):
         supervisor.setLabel(index, text, 0.55, 0.03 + index * 0.045, 0.025, color, 0.0, "Arial")
     while supervisor.step(timestep) != -1:

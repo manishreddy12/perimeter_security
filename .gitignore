@@ -1,10 +1,59 @@
-__pycache__/
+# Python bytecode and tool caches
+**/__pycache__/
 *.py[cod]
+*.pyd
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+htmlcov/
+
+# Virtual environments
+**/.venv/
+**/venv/
+**/myenv/
+
+# Generated runtime databases, logs, and temporary files
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+logs/
+**/logs/
+.tmp*/
+**/.tmp*/
+*.tmp
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and operating-system files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Packaging/build output
+build/
+dist/
+*.egg-info/
+
+# Keep required demo artifacts tracked:
+# - perimeter_security_demo/yolo11n.pt and yolo11m.pt
+# - perimeter_security_demo/cloud/static/*.jpg
+# - perimeter_security_previous_demo/data/*.csv and metadata.json
+# - perimeter_security_previous_demo/models/*.npz and evaluation.json
+# Main-folder local artifacts
 .runtime/
 Microsoft/
-*.log
-.venv/
-myenv/
-myenv_broken_*/
-perimeter_events.db*
 webots/worlds/.*.wbproj
+myNotes.txt
+Logs.txt
+Other/

@@ -55,9 +55,11 @@ class UplinkTests(unittest.TestCase):
         self.assertEqual([decoder.decode(frame) for frame in frames][-1], event)
         self.assertIsNone(self.decoder.decode(frames[0]))
 
-    def test_vibration_result_fits_one_lorawan_frame(self):
+    def test_vibration_result_correlation_fits_two_lorawan_frames(self):
+        correlation_id = str(uuid.uuid4())
         event = {
             "event_id": str(uuid.uuid4()),
+            "correlation_id": correlation_id,
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "classification": "vibration_anomaly",
             "confidence": 0.9876,
@@ -82,8 +84,13 @@ class UplinkTests(unittest.TestCase):
                 json_payload=False,
             )
         frames = list(encoder.encode_bytes(encode_vibration_event(event)))
-        self.assertEqual(len(frames), 1)
-        decoded = decode_vibration_event(decoder.decode(frames[0]))
+        self.assertEqual(len(frames), 2)
+        self.assertTrue(all(len(frame) <= 64 for frame in frames))
+        application_payload = None
+        for frame in frames:
+            application_payload = decoder.decode(frame) or application_payload
+        decoded = decode_vibration_event(application_payload)
         self.assertEqual(decoded["event_id"], event["event_id"])
+        self.assertEqual(decoded["correlation_id"], correlation_id)
         self.assertEqual(decoded["classification"], "vibration_anomaly")
         self.assertEqual(decoded["zone"], PERIMETER_ZONE)

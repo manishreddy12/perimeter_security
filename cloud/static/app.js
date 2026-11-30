@@ -22,9 +22,39 @@ function toast(text, error = false) {
 }
 
 function setBusy(busy) {
-  document.querySelectorAll("[data-image]").forEach(item => item.disabled = busy);
+  document.querySelectorAll("[data-image], [data-scenario]").forEach(item => item.disabled = busy);
   byId("image-upload").disabled = busy;
   byId("drop-zone").classList.toggle("busy", busy);
+}
+
+async function loadScenarios() {
+  const data = await api("/api/scenarios");
+  byId("scenario-list").innerHTML = data.scenarios.map(scenario => `
+    <article class="scenario-card">
+      <img src="${escapeHtml(scenario.image_url)}" alt="${escapeHtml(scenario.title)} sample">
+      <div><h3>${escapeHtml(scenario.title)}</h3>
+      <button data-scenario="${escapeHtml(scenario.key)}">Run paired scenario</button></div>
+    </article>`).join("");
+  document.querySelectorAll("[data-scenario]").forEach(button => {
+    button.addEventListener("click", () => runScenario(button));
+  });
+}
+
+async function runScenario(button) {
+  setBusy(true);
+  try {
+    const result = await api("/api/scenario", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({scenario: button.dataset.scenario})
+    });
+    toast(`Paired scenario queued: ${result.correlation_id.slice(0, 8)}`);
+    setTimeout(refreshAllEvents, 900);
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    setBusy(false);
+  }
 }
 
 async function loadImages() {
@@ -172,6 +202,35 @@ async function refreshVibrationEvents() {
   }
 }
 
+function renderCorrelations(events) {
+  if (!events.length) {
+    byId("correlations").innerHTML = '<tr><td colspan="5" class="empty">No completed paired scenarios yet.</td></tr>';
+    return;
+  }
+  byId("correlations").innerHTML = events.map(event => `
+    <tr>
+      <td title="${escapeHtml(event.correlation_id)}">${escapeHtml(event.correlation_id.slice(0, 8))}</td>
+      <td>${escapeHtml(event.image_name)}</td>
+      <td>${escapeHtml(event.final_summary)}${event.camera_alert ? " (alert)" : ""}</td>
+      <td>${escapeHtml(event.classification)} (${(Number(event.confidence) * 100).toFixed(1)}%)</td>
+      <td>${event.vibration_alert ? "Anomaly" : "No anomaly"}</td>
+    </tr>`).join("");
+}
+
+async function refreshCorrelations() {
+  try {
+    renderCorrelations((await api("/api/correlations")).events);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function refreshAllEvents() {
+  refreshEvents();
+  refreshVibrationEvents();
+  refreshCorrelations();
+}
+
 async function refreshStatus() {
   try {
     const data = await api("/api/status");
@@ -191,13 +250,17 @@ byId("clear").addEventListener("click", async () => {
   await api("/api/reset", {method: "POST"});
   await refreshEvents();
   await refreshVibrationEvents();
+  await refreshCorrelations();
 });
 
 configureDropZone();
 loadImages().catch(error => toast(error.message, true));
+loadScenarios().catch(error => toast(error.message, true));
 refreshStatus();
 refreshEvents();
 refreshVibrationEvents();
+refreshCorrelations();
 setInterval(refreshStatus, 3000);
 setInterval(refreshEvents, 2000);
 setInterval(refreshVibrationEvents, 2000);
+setInterval(refreshCorrelations, 2000);

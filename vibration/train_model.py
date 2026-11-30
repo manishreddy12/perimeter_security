@@ -1,5 +1,10 @@
+"""Reproducibly train the demonstration vibration CNN on generated signals."""
+
+
+
 from __future__ import annotations
 
+# JSON/Path save the checkpoint's companion metadata; NumPy and PyTorch generate/train the model.
 import json
 from pathlib import Path
 
