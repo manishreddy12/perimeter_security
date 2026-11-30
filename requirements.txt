@@ -1,3 +1,6 @@
+# Python dependencies for the RGB demo and optional Webots mode.
+# Ultralytics installs the PyTorch and torchvision runtime dependencies.
+# Model checkpoints and sample images are tracked project files, not pip packages.
 Flask>=3.0,<4
 numpy>=2.0,<3
 requests>=2.32,<3

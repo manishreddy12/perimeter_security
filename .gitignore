@@ -45,11 +45,7 @@ build/
 dist/
 *.egg-info/
 
-# Keep required demo artifacts tracked:
-# - perimeter_security_demo/yolo11n.pt and yolo11m.pt
-# - perimeter_security_demo/cloud/static/*.jpg
-# - perimeter_security_previous_demo/data/*.csv and metadata.json
-# - perimeter_security_previous_demo/models/*.npz and evaluation.json
+# Required model checkpoints and sample images are intentionally tracked.
 # Main-folder local artifacts
 .runtime/
 Microsoft/

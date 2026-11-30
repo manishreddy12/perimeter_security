@@ -19,6 +19,10 @@ Open <http://127.0.0.1:8000> after the launcher reports that the demo is running
 
 Camera JPEGs travel over HTTP. MQTT carries event metadata and image URLs, not image bytes. The current radio path is a software demonstration; it does not model LoRa RF behavior.
 
+## Setup dependencies
+
+Install the Python dependencies from the project root with `python -m pip install -r requirements.txt`. This installs the Flask, MQTT, image-processing, and Ultralytics packages; Ultralytics includes PyTorch and torchvision dependencies. The YOLO checkpoints, vibration checkpoint, and sample images are stored in the repository, so pip does not download them. Install Webots R2025a separately only when using `run_demo.py --webots`.
+
 ## Guides
 
 - [Quick demo steps](DEMO_RUNBOOK.md)

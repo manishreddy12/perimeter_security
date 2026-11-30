@@ -2,7 +2,7 @@
 
 This project demonstrates camera and vibration inference across two simulated edge devices and a laptop application server.
 
-For setup and presentation, start with [docs/README.md](docs/README.md) or the [quick demo runbook](docs/DEMO_RUNBOOK.md). See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the main data paths and [docs/DEMO_LOGS.md](docs/DEMO_LOGS.md) for captured terminal and MQTT output.
+For setup and presentation, start with [docs/README.md](docs/README.md) or the [quick demo runbook](docs/DEMO_RUNBOOK.md). See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the main data paths and [demo_Logs.txt](demo_Logs.txt) for captured terminal output.
 
 ```text
 RGB demo image
@@ -80,7 +80,9 @@ python -m venv myenv
 .\myenv\Scripts\python.exe run_demo.py
 ```
 
-The local `yolo11n.pt` and `yolo11m.pt` files make this copy usable without downloading weights again.
+`requirements.txt` installs the Python packages for both RGB and Webots modes. Ultralytics brings in its PyTorch and torchvision dependencies. The YOLO checkpoints (`yolo11n.pt`, `yolo11m.pt`), vibration checkpoint (`vibration/tiny_vibration_cnn.pt`), and sample images are included in this repository; they are files, not packages installed by pip. No model download is needed after cloning the repository.
+
+Webots is a separate desktop application and is required only for `--webots`; install Webots R2025a using the instructions below. The normal RGB demo does not require Webots.
 
 ## Webots mode
 

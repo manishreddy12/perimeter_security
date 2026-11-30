@@ -1,0 +1,393 @@
+Logs from 2 Terminals are there in this file. Terminal 1(from line 4 to 315), Terminal 2(from 320)
+
+Terminal 1:
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 19:08:51] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:51] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:52] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:52] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:52] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:52] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:52] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:52] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:53] "GET /api/status HTTP/1.1" 200 -
+[network] gateway backhaul listening on UDP 16803
+127.0.0.1 - - [30/Nov/2026 19:08:53] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:54] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:54] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:54] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:54] "GET /api/status HTTP/1.1" 200 -
+INFO: scene_labels: Starting controller: python.exe -u scene_labels.py
+INFO: scene_labels: Starting controller: python.exe -u scene_labels.py
+INFO: camera_edge: Starting controller: python.exe -u camera_edge.py
+INFO: vibration_edge: Starting controller: python.exe -u vibration_edge.py
+INFO: perimeter_gateway: Starting controller: python.exe -u perimeter_gateway.py
+INFO: perimeter_gateway: Starting controller: python.exe -u perimeter_gateway.py
+127.0.0.1 - - [30/Nov/2026 19:08:54] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:55] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:55] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:55] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:56] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:56] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:56] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:56] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:56] "GET /api/status HTTP/1.1" 200 -
+[vibration-edge] Tiny 1D CNN ready: 482 parameters, 512 MB profile
+[edge] loading YOLO11n from yolo11n.pt
+127.0.0.1 - - [30/Nov/2026 19:08:57] "POST /api/webots/capture HTTP/1.1" 201 -
+127.0.0.1 - - [30/Nov/2026 19:08:57] "GET /api/status HTTP/1.1" 200 -
+
+RGB object-detection demo is running.
+Dashboard:   http://127.0.0.1:8000
+MQTT broker: 127.0.0.1:1883
+Edge model:  YOLO11n (simulated Jetson Nano in Webots, executed on laptop CPU)
+Edge-1 world: Jetson Nano camera profile with YOLO11n
+Edge-2 world: Simple vibration device profile with Tiny 1D CNN
+Cloud model: YOLO11m (laptop CPU)
+Press Ctrl+C here to stop.
+
+127.0.0.1 - - [30/Nov/2026 19:08:58] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:58] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:58] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:08:58] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:00] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:00] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:00] "GET /api/correlations HTTP/1.1" 200 -
+[edge] YOLO11n subscribed to perimeter/camera/+/image
+[edge] model=YOLO11n webots-camera.jpg -> normal -> edge (2846 ms) pair=none
+[lorawan-tx][edge-1] zone=north-gate devaddr=DA1B0126 event=ac1a2600 payload=1286B fragments=30
+[lorawan-payload][edge-1] object=normal confidence=0.0% boxes=0 decision=edge image_ref=HTTP_URL
+[gateway][edge-1] forwarded=1 devaddr=DA1B0126 fcnt=0 frame=64B -> UDP:16803
+[[lorawan-rx][edge-1] zone=north-gate event=ac1a2600 fragments=30 pair=none object=normal boxes=0 decision=edgegateway][edge-1] forwarded=10 devaddr=DA1B0126 fcnt=9 frame=64B -> UDP:16803
+
+[gateway][edge-1] forwarded=20 devaddr=DA1B0126 fcnt=19 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=30 devaddr=DA1B0126 fcnt=29 frame=60B -> UDP:16803
+[network] event=ac1a2600 -> MQTT perimeter/edge/simulated-edge-01/result
+127.0.0.1 - - [30/Nov/2026 19:09:00] "GET /uploads/0e46c0a95f4c4adb807c04a846a4950d HTTP/1.1" 200 -
+[cloud] ac1a2600 zone=north-gate -> edge -> normal pair=none
+127.0.0.1 - - [30/Nov/2026 19:09:00] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:01] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:01] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:01] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:01] "GET /uploads/0e46c0a95f4c4adb807c04a846a4950d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/app.js HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /api/images HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /api/scenarios HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_normal.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_animal.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_person.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_coco_049.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_coco_009.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_coco_061.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_vehicle.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_coco_034.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /uploads/0e46c0a95f4c4adb807c04a846a4950d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:03] "GET /static/demo_coco_042.jpg HTTP/1.1" 304 -
+[lorawan-tx][edge-2] zone=north-gate devaddr=DA1B0226 event=1ee50636 pair=none payload=45B fragments=2
+[lorawan-payload][edge-2] anomaly=YES confidence=100.0% rms=0.3875g peak=0.5660g compact_hex=000000000000000000000000000000001EE50636BDEC4424BB2DDA7BE47B5E11797C0D6B011027230F1C16C002
+[vibration-edge] window 4 -> vibration_anomaly (100%, 0.70 ms) model=TinyVibrationCNN pair=none
+[gateway][edge-2] forwarded=1 devaddr=DA1B0226 fcnt=0 frame=64B -> UDP:16803
+[lorawan-rx][edge-2] zone=north-gate event=1ee50636 fragments=2 pair=none anomaly=YES confidence=100.0% rms=0.3875g
+[network] event=1ee50636 -> MQTT perimeter/edge/vibration-edge-01/result
+[cloud] vibration 1ee50636 zone=north-gate -> vibration_anomaly (100%) pair=none
+[gateway][edge-2] forwarded=2 devaddr=DA1B0226 fcnt=1 frame=23B -> UDP:16803
+127.0.0.1 - - [30/Nov/2026 19:09:05] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:05] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:05] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:06] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:07] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:07] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:07] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:07] "POST /api/scenario HTTP/1.1" 202 -
+127.0.0.1 - - [30/Nov/2026 19:09:08] "GET /static/demo_person.jpg HTTP/1.1" 200 -
+[vibration-edge] paired scenario queued pair=7f8d5202
+[edge] model=YOLO11n Sample 03 -> person -> cloud (57 ms) pair=7f8d5202
+[lorawan-tx][edge-1] zone=north-gate devaddr=DA1B0126 event=37ee65b0 payload=1270B fragments=30
+[lorawan-payload][edge-1] object=person confidence=91.6% boxes=1 decision=cloud image_ref=HTTP_URL
+[lorawan-rx][edge-1] zone=north-gate event=37ee65b0 fragments=30 pair=7f8d5202 object=person boxes=1 decision=cloud
+[network] event=37ee65b0 -> MQTT perimeter/edge/simulated-edge-01/result
+[gateway][edge-1] forwarded=1 devaddr=DA1B0126 fcnt=30 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=10 devaddr=DA1B0126 fcnt=39 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=20 devaddr=DA1B0126 fcnt=49 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=30 devaddr=DA1B0126 fcnt=59 frame=44B -> UDP:16803
+127.0.0.1 - - [30/Nov/2026 19:09:08] "GET /static/demo_person.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:08] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:08] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:08] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:09] "POST /api/scenario HTTP/1.1" 202 -
+127.0.0.1 - - [30/Nov/2026 19:09:09] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:09] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:09] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:09] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:10] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:10] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:10] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:10] "POST /api/scenario HTTP/1.1" 202 -
+[cloud-inference] model=YOLO11m latency=3021.66 ms
+[cloud] 37ee65b0 zone=north-gate -> cloud -> person ALERT pair=7f8d5202
+[vibration-edge] paired scenario queued pair=59d64620
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /static/demo_vehicle.jpg HTTP/1.1" 200 -
+[vibration-edge] paired scenario queued pair=4f992fa6
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /static/demo_animal.jpg HTTP/1.1" 200 -
+[edge] model=YOLO11n Sample 04 -> vehicle -> cloud (35 ms) pair=59d64620
+[lorawan-tx][edge-1] zone=north-gate devaddr=DA1B0126 event=00cefb4d payload=1554B fragments=37
+[lorawan-payload][edge-1] object=vehicle confidence=88.8% boxes=5 decision=cloud image_ref=HTTP_URL
+[lorawan-rx][edge-1] zone=north-gate event=00cefb4d fragments=37 pair=59d64620 object=vehicle boxes=5 decision=cloud
+[gateway][edge-1] forwarded=1 devaddr=DA1B0126 fcnt=60 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=10 devaddr=DA1B0126 fcnt=69 frame=64B -> UDP:16803
+[network] event=00cefb4d -> MQTT perimeter/edge/simulated-edge-01/result
+[gateway][edge-1] forwarded=20 devaddr=DA1B0126 fcnt=79 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=30 devaddr=DA1B0126 fcnt=89 frame=64B -> UDP:16803
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /static/demo_vehicle.jpg HTTP/1.1" 200 -
+[edge] model=YOLO11n Sample 02 -> animal -> edge (55 ms) pair=4f992fa6
+[lorawan-tx][edge-1] zone=north-gate devaddr=DA1B0126 event=c3a1642d payload=1250B fragments=30
+[lorawan-payload][edge-1] object=animal confidence=90.2% boxes=1 decision=edge image_ref=HTTP_URL
+[lorawan-rx][edge-1] zone=north-gate event=c3a1642d fragments=30 pair=4f992fa6 object=animal boxes=1 decision=edge
+[gateway][edge-1] forwarded=40 devaddr=DA1B0126 fcnt=99 frame=64B -> UDP:16803
+[network] event=c3a1642d -> MQTT perimeter/edge/simulated-edge-01/result
+[gateway][edge-1] forwarded=50 devaddr=DA1B0126 fcnt=109 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=60 devaddr=DA1B0126 fcnt=119 frame=64B -> UDP:16803
+[cloud-inference] model=YOLO11m latency=299.01 ms
+[cloud] 00cefb4d zone=north-gate -> cloud -> vehicle ALERT pair=59d64620
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /static/demo_animal.jpg HTTP/1.1" 200 -
+[cloud] c3a1642d zone=north-gate -> edge -> animal pair=4f992fa6
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:11] "GET /api/events?limit=12 HTTP/1.1" 200 -
+[lorawan-tx][edge-2] zone=north-gate devaddr=DA1B0226 event=89a88ce4 pair=7f8d5202 payload=45B fragments=2
+[lorawan-payload][edge-2] anomaly=YES confidence=100.0% rms=0.3868g peak=0.5579g compact_hex=7F8D5202B38A4718ADCF949483ED6F2389A88CE4BC914EDB8D1E26DD216604E67F7C0D6B0110271C0FCB155A01
+[vibration-edge] window 7 -> vibration_anomaly (100%, 0.35 ms) model=TinyVibrationCNN pair=7f8d5202
+[gateway][edge-2] forwarded=1 devaddr=DA1B0226 fcnt=2 frame=64B -> UDP:16803
+[lorawan-rx][edge-2] zone=north-gate event=89a88ce4 fragments=2 pair=7f8d5202 anomaly=YES confidence=100.0% rms=0.3868g
+[gateway][edge-2] forwarded=2 devaddr=DA1B0226 fcnt=3 frame=23B -> UDP:16803
+[network] event=89a88ce4 -> MQTT perimeter/edge/vibration-edge-01/result
+[cloud] vibration 89a88ce4 zone=north-gate -> vibration_anomaly (100%) pair=7f8d5202
+127.0.0.1 - - [30/Nov/2026 19:09:12] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:13] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:13] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:13] "GET /api/correlations HTTP/1.1" 200 -
+[lorawan-tx][edge-2] zone=north-gate devaddr=DA1B0226 event=20605084 pair=59d64620 payload=45B fragments=2
+[lorawan-payload][edge-2] anomaly=YES confidence=100.0% rms=0.3878g peak=0.5579g compact_hex=59D6462050CF4E9E89E24A989BE431EA20605084CE0D4B4C986D54E9D8BF673B827C0D6B011027260FCB152301
+[vibration-edge] window 8 -> vibration_anomaly (100%, 0.29 ms) model=TinyVibrationCNN pair=59d64620
+[gateway][edge-2] forwarded=1 devaddr=DA1B0226 fcnt=4 frame=64B -> UDP:16803
+127.0.0.1 - - [30/Nov/2026 19:09:14] "POST /api/run HTTP/1.1" 202 -
+127.0.0.1 - - [30/Nov/2026 19:09:14] "GET /static/demo_normal.jpg HTTP/1.1" 200 -
+[lorawan-rx][edge-2] zone=north-gate event=20605084 fragments=2 pair=59d64620 anomaly=YES confidence=100.0% rms=0.3878g
+[network] event=20605084 -> MQTT perimeter/edge/vibration-edge-01/result
+[cloud] vibration 20605084 zone=north-gate -> vibration_anomaly (100%) pair=59d64620
+[gateway][edge-2] forwarded=2 devaddr=DA1B0226 fcnt=5 frame=23B -> UDP:16803
+[edge] model=YOLO11n Sample 01 -> normal -> edge (82 ms) pair=none
+[lorawan-tx][edge-1] zone=north-gate devaddr=DA1B0126 event=bebd1ea1 payload=1121B fragments=27
+[lorawan-payload][edge-1] object=normal confidence=0.0% boxes=0 decision=edge image_ref=HTTP_URL
+[lorawan-rx][edge-1] zone=north-gate event=bebd1ea1 fragments=27 pair=none object=normal boxes=0 decision=edge
+[network] event=bebd1ea1 -> MQTT perimeter/edge/simulated-edge-01/result
+[gateway][edge-1] forwarded=1 devaddr=DA1B0126 fcnt=127 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=10 devaddr=DA1B0126 fcnt=136 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=20 devaddr=DA1B0126 fcnt=146 frame=64B -> UDP:16803
+127.0.0.1 - - [30/Nov/2026 19:09:14] "GET /static/demo_normal.jpg HTTP/1.1" 200 -
+[cloud] bebd1ea1 zone=north-gate -> edge -> normal pair=none
+127.0.0.1 - - [30/Nov/2026 19:09:14] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:15] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:15] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:15] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:15] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+[lorawan-tx][edge-2] zone=north-gate devaddr=DA1B0226 event=63bca384 pair=4f992fa6 payload=45B fragments=2
+[lorawan-payload][edge-2] anomaly=YES confidence=100.0% rms=0.3890g peak=0.5614g compact_hex=4F992FA660F84AAAB116757F61180D9763BCA3848C6E4A42975E7E6E2A4F9538847C0D6B011027320FEE156E01
+[vibration-edge] window 9 -> vibration_anomaly (100%, 0.37 ms) model=TinyVibrationCNN pair=4f992fa6
+[lorawan-rx][edge-2] zone=north-gate event=63bca384 fragments=2 pair=4f992fa6 anomaly=YES confidence=100.0% rms=0.3890g
+[[network] event=63bca384 -> MQTT perimeter/edge/vibration-edge-01/result
+gateway][edge-2] forwarded=1 devaddr=DA1B0226 fcnt=6 frame=64B -> UDP:16803
+[cloud] vibration 63bca384 zone=north-gate -> vibration_anomaly (100%) pair=4f992fa6
+[gateway][edge-2] forwarded=2 devaddr=DA1B0226 fcnt=7 frame=23B -> UDP:16803
+127.0.0.1 - - [30/Nov/2026 19:09:16] "POST /api/run HTTP/1.1" 202 -
+127.0.0.1 - - [30/Nov/2026 19:09:16] "GET /static/demo_coco_034.jpg HTTP/1.1" 200 -
+[edge] model=YOLO11n Sample 06 -> animal -> edge (35 ms) pair=none
+[lorawan-tx][edge-1] zone=north-gate devaddr=DA1B0126 event=ec7105c8 payload=1190B fragments=28
+[lorawan-payload][edge-1] object=animal confidence=94.5% boxes=1 decision=edge image_ref=HTTP_URL
+[lorawan-rx][edge-1] zone=north-gate event=ec7105c8 fragments=28 pair=none object=animal boxes=1 decision=edge
+[gateway][edge-1] forwarded=1 devaddr=DA1B0126 fcnt=154 frame=64B -> UDP:16803
+[network] event=ec7105c8 -> MQTT perimeter/edge/simulated-edge-01/result
+[gateway][edge-1] forwarded=10 devaddr=DA1B0126 fcnt=163 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=20 devaddr=DA1B0126 fcnt=173 frame=64B -> UDP:16803
+127.0.0.1 - - [30/Nov/2026 19:09:16] "GET /static/demo_coco_034.jpg HTTP/1.1" 200 -
+[cloud] ec7105c8 zone=north-gate -> edge -> animal pair=none
+127.0.0.1 - - [30/Nov/2026 19:09:17] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:17] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:17] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:17] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:18] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:19] "POST /api/run HTTP/1.1" 202 -
+127.0.0.1 - - [30/Nov/2026 19:09:19] "GET /static/demo_coco_061.jpg HTTP/1.1" 200 -
+[edge] model=YOLO11n Sample 09 -> person -> cloud (42 ms) pair=none
+[lorawan-tx][edge-1] zone=north-gate devaddr=DA1B0126 event=9b872658 payload=1289B fragments=30
+[lorawan-payload][edge-1] object=person confidence=47.6% boxes=2 decision=cloud image_ref=HTTP_URL
+[lorawan-rx][edge-1] zone=north-gate event=9b872658 fragments=30 pair=none object=person boxes=2 decision=cloud
+[[network] event=9b872658 -> MQTT perimeter/edge/simulated-edge-01/result
+gateway][edge-1] forwarded=1 devaddr=DA1B0126 fcnt=182 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=10 devaddr=DA1B0126 fcnt=191 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=20 devaddr=DA1B0126 fcnt=201 frame=64B -> UDP:16803
+[gateway][edge-1] forwarded=30 devaddr=DA1B0126 fcnt=211 frame=63B -> UDP:16803
+127.0.0.1 - - [30/Nov/2026 19:09:19] "GET /static/demo_coco_061.jpg HTTP/1.1" 200 -
+[cloud-inference] model=YOLO11m latency=290.11 ms
+[cloud] 9b872658 zone=north-gate -> cloud -> person ALERT pair=none
+127.0.0.1 - - [30/Nov/2026 19:09:19] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:19] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:19] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:19] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:21] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:21] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:21] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:21] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:23] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:23] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:23] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:24] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:25] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:25] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:25] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:28] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:28] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:28] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:28] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:30] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:30] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:30] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:31] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:32] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:32] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:32] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:34] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:34] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:34] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:34] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:36] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:36] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:36] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:37] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:38] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:38] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:38] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:40] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:40] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:40] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:40] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:41] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:41] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:41] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:42] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:43] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:43] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:43] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:45] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:45] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:45] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:45] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:47] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:47] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:47] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:48] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:49] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:49] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:49] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:51] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:51] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:51] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:51] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:53] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:53] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:53] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:54] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:55] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:55] "GET /api/events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:55] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:58] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:58] "GET /api/vibration-events?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:58] "GET /api/correlations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 19:09:58] "GET /api/events?limit=12 HTTP/1.1" 200 -
+
+
+
+Terminal 2(All MQTT topics' logs):
+
+ D:\IIITB\Sems\20CrdProject\Perimeter_Sec\perimeter_security-main>.\myenv\Scripts\amqtt_sub.exe --url mqtt://127.0.0.1:1883 -q 1 -t "perimeter/#"
+[2026-11-30 19:08:52,842] :: INFO - Loading plugins from config
+[2026-11-30 19:08:52,844] :: INFO - amqtt_sub/16664-MANISH Connecting to broker
+[2026-11-30 19:08:52,845] :: INFO - Finished processing state new exit callbacks.
+[2026-11-30 19:08:52,845] :: INFO - Executed callback '<bound method Session._on_enter_connected of Session(clientId=amqtt_sub/16664-MANISH, state=connected)>'
+[2026-11-30 19:08:52,845] :: INFO - Finished processing state connected enter callbacks.
+{"status": "online", "component": "cloud", "model": "YOLO11m", "runtime": "laptop CPU", "timestamp": "2026-11-30T13:38:51.572842+00:00"}
+{"status": "online", "component": "cloud", "model": "YOLO11m", "runtime": "laptop CPU", "timestamp": "2026-11-30T13:38:51.572842+00:00"}
+{"status": "online", "component": "edge", "edge_id": "vibration-edge-01", "source": "webots-vibration-sensor", "device": "Low-power vibration edge", "model": "Tiny 1D CNN", "model_parameters": 482, "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "events_processed": 0, "timestamp": "2026-11-30T13:38:56.863346+00:00"}
+{"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 0, "timestamp": "2026-11-30T13:38:57.265739+00:00"}
+{"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 1, "timestamp": "2026-11-30T13:39:00.184839+00:00"}
+{"event_id": "ac1a2600-016e-4ddf-8c66-79e984bb900a", "timestamp": "2026-11-30T13:39:00.184776+00:00", "camera_event": {"camera_id": "webots-camera", "event_id": "ac1a2600-016e-4ddf-8c66-79e984bb900a", "image_name": "webots-camera.jpg", "image_url": "http://127.0.0.1:8000/uploads/0e46c0a95f4c4adb807c04a846a4950d", "source": "upload", "timestamp": "2026-11-30T13:38:57.335044+00:00", "zone": "north-gate", "sensor_readings": {"position_m": [0.0, 0.0, 1.0], "edge_device": "NVIDIA Jetson Nano", "simulated_power_mode_w": 10, "simulated_memory_mb": 4096}}, "edge_result": {"summary": "normal", "detections": [], "latency_ms": 2845.86, "model": "YOLO11n", "input_size": 416}, "offload": {"selected_location": "edge", "reason": "edge result is sufficient for this event"}, "edge_runtime": {"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 0, "timestamp": "2026-11-30T13:39:00.184801+00:00"}}
+{"event_id": "ac1a2600-016e-4ddf-8c66-79e984bb900a", "correlation_id": null, "zone": "north-gate", "final_summary": "normal", "execution_location": "edge", "alert": false}
+{"status": "online", "component": "edge", "edge_id": "vibration-edge-01", "source": "webots-vibration-sensor", "device": "Low-power vibration edge", "model": "Tiny 1D CNN", "model_parameters": 482, "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "events_processed": 1, "timestamp": "2026-11-30T13:39:05.466249+00:00"}
+{"event_type": "vibration", "event_id": "1ee50636-bdec-4424-bb2d-da7be47b5e11", "correlation_id": null, "timestamp": "2026-11-30T13:39:05+00:00", "edge_id": "vibration-edge-01", "zone": "north-gate", "classification": "vibration_anomaly", "confidence": 1.0, "rms_g": 0.3875, "peak_g": 0.566, "latency_ms": 0.704, "model": "Tiny 1D CNN", "model_parameters": 482, "sample_rate_hz": 31.25, "window_samples": 64, "resource_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}}
+{"event_id": "1ee50636-bdec-4424-bb2d-da7be47b5e11", "received_at": "2026-11-30T13:39:05.559418+00:00", "edge_id": "vibration-edge-01", "zone": "north-gate", "correlation_id": null, "classification": "vibration_anomaly", "confidence": 1.0, "rms_g": 0.3875, "peak_g": 0.566, "latency_ms": 0.704, "model": "Tiny 1D CNN", "model_parameters": 482, "sample_rate_hz": 31.25, "window_samples": 64, "resource_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "alert": true}
+{"correlation_id": "7f8d5202-b38a-4718-adcf-949483ed6f23"}
+{"event_id": "37ee65b0-0d04-4b5f-94e0-df9de568d715", "correlation_id": "7f8d5202-b38a-4718-adcf-949483ed6f23", "timestamp": "2026-11-30T13:39:07.976902+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 03", "image_url": "http://127.0.0.1:8000/static/demo_person.jpg", "source": "scenario"}
+{"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 2, "timestamp": "2026-11-30T13:39:08.064745+00:00"}
+{"event_id": "37ee65b0-0d04-4b5f-94e0-df9de568d715", "timestamp": "2026-11-30T13:39:08.064721+00:00", "camera_event": {"event_id": "37ee65b0-0d04-4b5f-94e0-df9de568d715", "correlation_id": "7f8d5202-b38a-4718-adcf-949483ed6f23", "timestamp": "2026-11-30T13:39:07.976902+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 03", "image_url": "http://127.0.0.1:8000/static/demo_person.jpg", "source": "scenario"}, "edge_result": {"summary": "person", "detections": [{"class": "person", "confidence": 0.916, "bbox": [172.4, 158.3, 466.8, 639.6]}], "latency_ms": 56.83, "model": "YOLO11n", "input_size": 416}, "offload": {"selected_location": "cloud", "reason": "person is security-sensitive and needs stronger verification"}, "edge_runtime": {"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 1, "timestamp": "2026-11-30T13:39:08.064730+00:00"}}
+{"correlation_id": "59d64620-50cf-4e9e-89e2-4a989be431ea"}
+{"event_id": "00cefb4d-3004-44bd-aee3-6ed284b51835", "correlation_id": "59d64620-50cf-4e9e-89e2-4a989be431ea", "timestamp": "2026-11-30T13:39:09.587562+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 04", "image_url": "http://127.0.0.1:8000/static/demo_vehicle.jpg", "source": "scenario"}
+{"correlation_id": "4f992fa6-60f8-4aaa-b116-757f61180d97"}
+{"event_id": "c3a1642d-c235-4fcb-be7a-e0351ee092af", "correlation_id": "4f992fa6-60f8-4aaa-b116-757f61180d97", "timestamp": "2026-11-30T13:39:10.919051+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 02", "image_url": "http://127.0.0.1:8000/static/demo_animal.jpg", "source": "scenario"}
+{"event_id": "37ee65b0-0d04-4b5f-94e0-df9de568d715", "correlation_id": "7f8d5202-b38a-4718-adcf-949483ed6f23", "zone": "north-gate", "final_summary": "person", "execution_location": "cloud", "alert": true}
+{"event_id": "37ee65b0-0d04-4b5f-94e0-df9de568d715", "correlation_id": "7f8d5202-b38a-4718-adcf-949483ed6f23", "zone": "north-gate", "final_summary": "person", "execution_location": "cloud", "alert": true}
+{"event_id": "00cefb4d-3004-44bd-aee3-6ed284b51835", "timestamp": "2026-11-30T13:39:11.239183+00:00", "camera_event": {"event_id": "00cefb4d-3004-44bd-aee3-6ed284b51835", "correlation_id": "59d64620-50cf-4e9e-89e2-4a989be431ea", "timestamp": "2026-11-30T13:39:09.587562+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 04", "image_url": "http://127.0.0.1:8000/static/demo_vehicle.jpg", "source": "scenario"}, "edge_result": {"summary": "vehicle", "detections": [{"class": "bus", "confidence": 0.8882, "bbox": [20.7, 230.2, 799.7, 743.4]}, {"class": "person", "confidence": 0.8709, "bbox": [51.0, 393.9, 240.0, 906.0]}, {"class": "person", "confidence": 0.8237, "bbox": [221.3, 403.5, 349.8, 860.3]}, {"class": "person", "confidence": 0.6563, "bbox": [667.4, 359.9, 810.0, 873.2]}, {"class": "person", "confidence": 0.3954, "bbox": [0.0, 595.1, 71.8, 873.0]}], "latency_ms": 35.32, "model": "YOLO11n", "input_size": 416}, "offload": {"selected_location": "cloud", "reason": "vehicle is security-sensitive and needs stronger verification"}, "edge_runtime": {"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 2, "timestamp": "2026-11-30T13:39:11.239193+00:00"}}
+{"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 3, "timestamp": "2026-11-30T13:39:11.239207+00:00"}
+{"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 4, "timestamp": "2026-11-30T13:39:11.299588+00:00"}
+{"event_id": "c3a1642d-c235-4fcb-be7a-e0351ee092af", "timestamp": "2026-11-30T13:39:11.299560+00:00", "camera_event": {"event_id": "c3a1642d-c235-4fcb-be7a-e0351ee092af", "correlation_id": "4f992fa6-60f8-4aaa-b116-757f61180d97", "timestamp": "2026-11-30T13:39:10.919051+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 02", "image_url": "http://127.0.0.1:8000/static/demo_animal.jpg", "source": "scenario"}, "edge_result": {"summary": "animal", "detections": [{"class": "giraffe", "confidence": 0.9016, "bbox": [374.1, 61.6, 601.6, 358.0]}], "latency_ms": 54.53, "model": "YOLO11n", "input_size": 416}, "offload": {"selected_location": "edge", "reason": "edge result is sufficient for this event"}, "edge_runtime": {"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 3, "timestamp": "2026-11-30T13:39:11.299570+00:00"}}
+{"event_id": "00cefb4d-3004-44bd-aee3-6ed284b51835", "correlation_id": "59d64620-50cf-4e9e-89e2-4a989be431ea", "zone": "north-gate", "final_summary": "vehicle", "execution_location": "cloud", "alert": true}
+{"event_id": "00cefb4d-3004-44bd-aee3-6ed284b51835", "correlation_id": "59d64620-50cf-4e9e-89e2-4a989be431ea", "zone": "north-gate", "final_summary": "vehicle", "execution_location": "cloud", "alert": true}
+{"event_id": "c3a1642d-c235-4fcb-be7a-e0351ee092af", "correlation_id": "4f992fa6-60f8-4aaa-b116-757f61180d97", "zone": "north-gate", "final_summary": "animal", "execution_location": "edge", "alert": false}
+{"status": "online", "component": "edge", "edge_id": "vibration-edge-01", "source": "webots-vibration-sensor", "device": "Low-power vibration edge", "model": "Tiny 1D CNN", "model_parameters": 482, "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "events_processed": 2, "timestamp": "2026-11-30T13:39:11.942929+00:00"}
+{"event_type": "vibration", "event_id": "89a88ce4-bc91-4edb-8d1e-26dd216604e6", "correlation_id": "7f8d5202-b38a-4718-adcf-949483ed6f23", "timestamp": "2026-11-30T13:39:11+00:00", "edge_id": "vibration-edge-01", "zone": "north-gate", "classification": "vibration_anomaly", "confidence": 1.0, "rms_g": 0.3868, "peak_g": 0.5579, "latency_ms": 0.346, "model": "Tiny 1D CNN", "model_parameters": 482, "sample_rate_hz": 31.25, "window_samples": 64, "resource_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}}
+{"event_id": "89a88ce4-bc91-4edb-8d1e-26dd216604e6", "received_at": "2026-11-30T13:39:12.039990+00:00", "edge_id": "vibration-edge-01", "zone": "north-gate", "correlation_id": "7f8d5202-b38a-4718-adcf-949483ed6f23", "classification": "vibration_anomaly", "confidence": 1.0, "rms_g": 0.3868, "peak_g": 0.5579, "latency_ms": 0.346, "model": "Tiny 1D CNN", "model_parameters": 482, "sample_rate_hz": 31.25, "window_samples": 64, "resource_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "alert": true}
+{"status": "online", "component": "edge", "edge_id": "vibration-edge-01", "source": "webots-vibration-sensor", "device": "Low-power vibration edge", "model": "Tiny 1D CNN", "model_parameters": 482, "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "events_processed": 3, "timestamp": "2026-11-30T13:39:14.073239+00:00"}
+{"event_id": "bebd1ea1-6865-4694-b76c-0e152b1f4061", "timestamp": "2026-11-30T13:39:14.153293+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 01", "image_url": "http://127.0.0.1:8000/static/demo_normal.jpg", "source": "sample"}
+{"event_type": "vibration", "event_id": "20605084-ce0d-4b4c-986d-54e9d8bf673b", "correlation_id": "59d64620-50cf-4e9e-89e2-4a989be431ea", "timestamp": "2026-11-30T13:39:14+00:00", "edge_id": "vibration-edge-01", "zone": "north-gate", "classification": "vibration_anomaly", "confidence": 1.0, "rms_g": 0.3878, "peak_g": 0.5579, "latency_ms": 0.291, "model": "Tiny 1D CNN", "model_parameters": 482, "sample_rate_hz": 31.25, "window_samples": 64, "resource_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}}
+{"event_id": "20605084-ce0d-4b4c-986d-54e9d8bf673b", "received_at": "2026-11-30T13:39:14.170138+00:00", "edge_id": "vibration-edge-01", "zone": "north-gate", "correlation_id": "59d64620-50cf-4e9e-89e2-4a989be431ea", "classification": "vibration_anomaly", "confidence": 1.0, "rms_g": 0.3878, "peak_g": 0.5579, "latency_ms": 0.291, "model": "Tiny 1D CNN", "model_parameters": 482, "sample_rate_hz": 31.25, "window_samples": 64, "resource_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "alert": true}
+{"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 5, "timestamp": "2026-11-30T13:39:14.243678+00:00"}
+{"event_id": "bebd1ea1-6865-4694-b76c-0e152b1f4061", "timestamp": "2026-11-30T13:39:14.243648+00:00", "camera_event": {"event_id": "bebd1ea1-6865-4694-b76c-0e152b1f4061", "timestamp": "2026-11-30T13:39:14.153293+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 01", "image_url": "http://127.0.0.1:8000/static/demo_normal.jpg", "source": "sample"}, "edge_result": {"summary": "normal", "detections": [], "latency_ms": 82.08, "model": "YOLO11n", "input_size": 416}, "offload": {"selected_location": "edge", "reason": "edge result is sufficient for this event"}, "edge_runtime": {"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 4, "timestamp": "2026-11-30T13:39:14.243660+00:00"}}
+{"event_id": "bebd1ea1-6865-4694-b76c-0e152b1f4061", "correlation_id": null, "zone": "north-gate", "final_summary": "normal", "execution_location": "edge", "alert": false}
+{"status": "online", "component": "edge", "edge_id": "vibration-edge-01", "source": "webots-vibration-sensor", "device": "Low-power vibration edge", "model": "Tiny 1D CNN", "model_parameters": 482, "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "events_processed": 4, "timestamp": "2026-11-30T13:39:16.221265+00:00"}
+{"event_type": "vibration", "event_id": "63bca384-8c6e-4a42-975e-7e6e2a4f9538", "correlation_id": "4f992fa6-60f8-4aaa-b116-757f61180d97", "timestamp": "2026-11-30T13:39:16+00:00", "edge_id": "vibration-edge-01", "zone": "north-gate", "classification": "vibration_anomaly", "confidence": 1.0, "rms_g": 0.389, "peak_g": 0.5614, "latency_ms": 0.366, "model": "Tiny 1D CNN", "model_parameters": 482, "sample_rate_hz": 31.25, "window_samples": 64, "resource_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}}
+{"event_id": "63bca384-8c6e-4a42-975e-7e6e2a4f9538", "received_at": "2026-11-30T13:39:16.320351+00:00", "edge_id": "vibration-edge-01", "zone": "north-gate", "correlation_id": "4f992fa6-60f8-4aaa-b116-757f61180d97", "classification": "vibration_anomaly", "confidence": 1.0, "rms_g": 0.389, "peak_g": 0.5614, "latency_ms": 0.366, "model": "Tiny 1D CNN", "model_parameters": 482, "sample_rate_hz": 31.25, "window_samples": 64, "resource_profile": {"device": "Low-power vibration edge", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Low-power quad-core ARM profile", "memory_mb": 512, "power_mode_w": 2}, "alert": true}
+{"event_id": "ec7105c8-ebca-4809-b28d-88dbe82ca928", "timestamp": "2026-11-30T13:39:16.722394+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 06", "image_url": "http://127.0.0.1:8000/static/demo_coco_034.jpg", "source": "sample"}
+{"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 6, "timestamp": "2026-11-30T13:39:16.766846+00:00"}
+{"event_id": "ec7105c8-ebca-4809-b28d-88dbe82ca928", "timestamp": "2026-11-30T13:39:16.766817+00:00", "camera_event": {"event_id": "ec7105c8-ebca-4809-b28d-88dbe82ca928", "timestamp": "2026-11-30T13:39:16.722394+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 06", "image_url": "http://127.0.0.1:8000/static/demo_coco_034.jpg", "source": "sample"}, "edge_result": {"summary": "animal", "detections": [{"class": "zebra", "confidence": 0.9451, "bbox": [0.9, 22.2, 439.6, 403.4]}], "latency_ms": 35.46, "model": "YOLO11n", "input_size": 416}, "offload": {"selected_location": "edge", "reason": "edge result is sufficient for this event"}, "edge_runtime": {"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 5, "timestamp": "2026-11-30T13:39:16.766829+00:00"}}
+{"event_id": "ec7105c8-ebca-4809-b28d-88dbe82ca928", "correlation_id": null, "zone": "north-gate", "final_summary": "animal", "execution_location": "edge", "alert": false}
+{"event_id": "9b872658-c3af-4cde-8863-e27e88a5000b", "timestamp": "2026-11-30T13:39:19.248657+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 09", "image_url": "http://127.0.0.1:8000/static/demo_coco_061.jpg", "source": "sample"}
+{"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 7, "timestamp": "2026-11-30T13:39:19.302551+00:00"}
+{"event_id": "9b872658-c3af-4cde-8863-e27e88a5000b", "timestamp": "2026-11-30T13:39:19.302515+00:00", "camera_event": {"event_id": "9b872658-c3af-4cde-8863-e27e88a5000b", "timestamp": "2026-11-30T13:39:19.248657+00:00", "camera_id": "rgb-camera-01", "zone": "north-gate", "image_name": "Sample 09", "image_url": "http://127.0.0.1:8000/static/demo_coco_061.jpg", "source": "sample"}, "edge_result": {"summary": "person", "detections": [{"class": "person", "confidence": 0.4761, "bbox": [370.5, 213.4, 429.7, 294.2]}, {"class": "elephant", "confidence": 0.3718, "bbox": [243.5, 240.2, 365.0, 334.2]}], "latency_ms": 41.68, "model": "YOLO11n", "input_size": 416}, "offload": {"selected_location": "cloud", "reason": "person is security-sensitive and needs stronger verification"}, "edge_runtime": {"status": "online", "component": "edge", "edge_id": "simulated-edge-01", "source": "webots-edge-1-jetson-nano", "model": "YOLO11n", "device": "NVIDIA Jetson Nano", "runtime": "Webots functional simulation", "execution_host": "Windows laptop CPU", "device_profile": {"device": "NVIDIA Jetson Nano", "simulation": "Webots functional simulation", "execution_host": "Windows laptop CPU", "cpu_profile": "Quad-core ARM Cortex-A57", "gpu_profile": "128-core NVIDIA Maxwell", "memory_mb": 4096, "power_mode_w": 10}, "events_processed": 6, "timestamp": "2026-11-30T13:39:19.302530+00:00"}}
+{"event_id": "9b872658-c3af-4cde-8863-e27e88a5000b", "correlation_id": null, "zone": "north-gate", "final_summary": "person", "execution_location": "cloud", "alert": true}
+{"event_id": "9b872658-c3af-4cde-8863-e27e88a5000b", "correlation_id": null, "zone": "north-gate", "final_summary": "person", "execution_location": "cloud", "alert": true}
+[2026-11-30 19:09:59,431] :: WARNING - Disconnected from broker
+[2026-11-30 19:09:59,431] :: INFO - Finished processing state connected exit callbacks.
+[2026-11-30 19:09:59,431] :: INFO - Executed callback '<bound method Session._on_enter_disconnected of Session(clientId=amqtt_sub/16664-MANISH, state=disconnected)>'
+[2026-11-30 19:09:59,431] :: INFO - Finished processing state disconnected enter callbacks.
+[2026-11-30 19:09:59,433] :: INFO - Finished processing state disconnected exit callbacks.
+[2026-11-30 19:09:59,433] :: INFO - Executed callback '<bound method Session._on_enter_connected of Session(clientId=amqtt_sub/16664-MANISH, state=connected)>'
+[2026-11-30 19:09:59,433] :: INFO - Finished processing state connected enter callbacks.
+[2026-11-30 19:10:00,100] :: WARNING - Disconnected from broker
+[2026-11-30 19:10:00,100] :: INFO - Finished processing state connected exit callbacks.
+[2026-11-30 19:10:00,100] :: INFO - Executed callback '<bound method Session._on_enter_disconnected of Session(clientId=amqtt_sub/16664-MANISH, state=disconnected)>'
+[2026-11-30 19:10:00,100] :: INFO - Finished processing state disconnected enter callbacks.
+[2026-11-30 19:10:02,136] :: INFO - Finished processing state disconnected exit callbacks.
+[2026-11-30 19:10:02,136] :: INFO - Executed callback '<bound method Session._on_enter_disconnected of Session(clientId=amqtt_sub/16664-MANISH, state=disconnected)>'
+[2026-11-30 19:10:02,136] :: INFO - Finished processing state disconnected enter callbacks.
+[2026-11-30 19:10:02,136] :: WARNING - Reconnection attempt failed: ConnectError(ConnectionRefusedError(22, 'The remote computer refused the network connection', None, 1225, None))
+[2026-11-30 19:10:05,282] :: CRITICAL - Publish canceled due to previous error
+
+(myenv) D:\IIITB\Sems\20CrdProject\Perimeter_Sec\perimeter_security-main>.\myenv\Scripts\amqtt_sub.exe --url mqtt://127.0.0.1:1883 -q 1 -t "perimeter/#"
